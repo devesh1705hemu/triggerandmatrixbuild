@@ -9,10 +9,10 @@ on:
 
 jobs:
   pr-check:
-    runs_on: ubuntu-latest
+    runs-on: ubuntu-latest
   
     steps:
       name: print PR information
       run: |
        echo "PR check running for branch: ${{ github.head_ref }}"
-       
+
