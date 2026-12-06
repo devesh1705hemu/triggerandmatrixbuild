@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
   
     steps:
-      name: Print PR Information
-      run: |
-       echo "PR check running for branch: ${{ github.head_ref }}"
+     - name: Print PR Information
+       run: |
+        echo "PR check running for branch: ${{ github.head_ref }}"
 
