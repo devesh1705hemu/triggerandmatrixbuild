@@ -1,4 +1,3 @@
-# Goal: create a workflow like that is runs only on the pull request open and the workflow in update
 
 name: PR-Check
 
@@ -13,9 +12,8 @@ on:
 jobs:
   pr-check:
     runs-on: ubuntu-latest
-  
-    steps:
-     - name: Print PR Information
-       run: |
-        echo "PR check running for branch: ${{ github.head_ref }}"
 
+    steps:
+      - name: Print PR Information
+        run: |
+          echo "PR check running for branch: ${{ github.head_ref }}"

@@ -1,0 +1,21 @@
+# Create a GitHub Actions workflow that automatically runs at a scheduled time using Cron syntax,
+# without requiring a manual trigger or code push
+
+
+
+name: Scheduled Check
+
+on:
+  schedule:
+    - cron:  '48 8 * * *'
+  workflow_dispatch:
+
+jobs:
+  scheduled-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Scheduled Message
+        run: |
+          echo "Hello! Scheduled workflow is running."
+          echo "Current date: $(date -u)"
