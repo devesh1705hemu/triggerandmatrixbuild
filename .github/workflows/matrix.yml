@@ -1,0 +1,30 @@
+# Goal:Learn how to use the matrix strategy in GitHub Actions to run 
+# the same workflow across multiple Python versions and operating systems without writing separate jobs.
+
+name: Matrix Build
+
+on:
+  push:
+    branches:
+      - main
+    workflow_dispatch:
+
+jobs:
+  test-python:
+    runs-on: ubuntu latest
+
+    strategy:
+      matrix:
+        python-versions: ["3.11" , "3.12" , "3.14"]
+
+   steps:
+     - name: Checkout Code
+       uses: actions/checkout@v4
+
+     - name: Setup Python
+       uses: actions/setup-python@v5
+      with:
+          python-version: ${{ matrix.python-version }}
+
+     - name: Print Python Version
+       run: python --version
